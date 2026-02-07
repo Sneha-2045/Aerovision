@@ -21,7 +21,13 @@ export function StatusCards({ drone }: StatusCardsProps) {
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const cards = [
+  const cards: Array<{
+    icon: React.ComponentType<{ className?: string }>;
+    label: string;
+    value: string;
+    status: 'normal' | 'warning' | 'critical';
+    progress?: number;
+  }> = [
     {
       icon: Battery,
       label: 'Battery',
@@ -45,13 +51,13 @@ export function StatusCards({ drone }: StatusCardsProps) {
       icon: Gauge,
       label: 'Altitude',
       value: `${drone.altitude.toFixed(0)}m`,
-      status: 'normal',
+      status: 'normal' as const,
     },
     {
       icon: Timer,
       label: 'Flight Time',
       value: formatFlightTime(drone.flightTime),
-      status: 'normal',
+      status: 'normal' as const,
     },
     {
       icon: MapPin,

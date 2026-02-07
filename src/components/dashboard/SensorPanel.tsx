@@ -14,7 +14,13 @@ interface SensorPanelProps {
 }
 
 export function SensorPanel({ gpsJammed }: SensorPanelProps) {
-  const sensors = [
+  const sensors: Array<{
+    icon: React.ComponentType<{ className?: string }>;
+    label: string;
+    status: 'normal' | 'warning' | 'critical' | 'active' | 'standby';
+    value: string;
+    detail: string;
+  }> = [
     { 
       icon: Eye, 
       label: 'Vision System', 
@@ -25,28 +31,28 @@ export function SensorPanel({ gpsJammed }: SensorPanelProps) {
     { 
       icon: Wind, 
       label: 'Wind Estimate', 
-      status: 'normal',
+      status: 'normal' as const,
       value: '12 kts',
       detail: 'NE Direction'
     },
     { 
       icon: Thermometer, 
       label: 'Temp / IMU', 
-      status: 'normal',
+      status: 'normal' as const,
       value: '42°C',
       detail: 'Nominal'
     },
     { 
       icon: Cpu, 
       label: 'Processor', 
-      status: 'normal',
+      status: 'normal' as const,
       value: '34%',
       detail: 'Load'
     },
     { 
       icon: ShieldCheck, 
       label: 'Obstacle Detect', 
-      status: 'normal',
+      status: 'normal' as const,
       value: 'Clear',
       detail: 'All Sectors'
     },

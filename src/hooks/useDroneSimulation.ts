@@ -130,11 +130,13 @@ export function useDroneSimulation() {
     );
 
     // Generate telemetry data
+    const currentAltitude = selectedDrone.altitude;
+    const currentSpeed = selectedDrone.speed;
     setTelemetryHistory(prev => {
       const newEntry: TelemetryData = {
         timestamp: Date.now(),
-        altitude: selectedDrone.altitude + (Math.random() - 0.5) * 5,
-        speed: selectedDrone.speed + (Math.random() - 0.5) * 3,
+        altitude: currentAltitude + (Math.random() - 0.5) * 5,
+        speed: currentSpeed + (Math.random() - 0.5) * 3,
         acceleration: {
           x: (Math.random() - 0.5) * 2,
           y: (Math.random() - 0.5) * 2,

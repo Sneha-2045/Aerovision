@@ -143,7 +143,7 @@ export function DroneMap({ drones, selectedDrone, onSelectDrone }: DroneMapProps
           drone.flightPath.length > 1 && (
             <Polyline
               key={`path-${drone.id}`}
-              positions={drone.flightPath.map(p => [p.lat, p.lng])}
+              positions={drone.flightPath.map(p => [p.lat, p.lng] as [number, number])}
               pathOptions={{
                 color: drone.id === selectedDrone.id ? '#22d3ee' : '#6b7280',
                 weight: 2,
