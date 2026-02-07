@@ -74,7 +74,7 @@ export function useDroneSimulation() {
   const simulateMovement = useCallback(() => {
     setDrones(prevDrones => 
       prevDrones.map(drone => {
-        if (drone.status === 'IDLE') return drone;
+        if (drone.status === 'IDLE' || drone.status === 'EMERGENCY') return drone;
 
         const movementFactor = drone.status === 'RETURNING' ? -0.0001 : 0.0001;
         const randomOffset = () => (Math.random() - 0.5) * 0.0002;
