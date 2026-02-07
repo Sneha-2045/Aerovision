@@ -118,7 +118,7 @@ export function useDroneSimulation() {
           flightPath: newFlightPath,
           battery: newBattery,
           altitude: Math.max(0, drone.altitude + altitudeVariation),
-          speed: drone.status === 'IDLE' ? 0 : Math.max(0, drone.speed + speedVariation),
+          speed: Math.max(0, drone.speed + speedVariation),
           distanceFromHome: Math.round(distanceFromHome),
           flightTime: drone.flightTime + 1,
           signalStrength: Math.min(100, Math.max(30, drone.signalStrength + (Math.random() - 0.5) * 2)),
