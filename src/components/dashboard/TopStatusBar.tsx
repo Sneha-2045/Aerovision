@@ -144,7 +144,7 @@ export function TopStatusBar({
         <StatusItem 
           icon={Radio} 
           label="Mode"
-          value={selectedDrone.navigationMode}
+          value={selectedDrone.navigationMode === 'ML_PREDICTED' ? 'ML/AI' : selectedDrone.navigationMode}
           status={selectedDrone.navigationMode === 'GPS' ? 'success' : 'warning'}
         />
       </div>

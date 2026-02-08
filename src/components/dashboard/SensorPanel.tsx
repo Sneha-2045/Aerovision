@@ -5,7 +5,8 @@ import {
   Thermometer, 
   Cpu, 
   ShieldCheck, 
-  AlertTriangle 
+  AlertTriangle,
+  Brain
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -27,6 +28,13 @@ export function SensorPanel({ gpsJammed }: SensorPanelProps) {
       status: gpsJammed ? 'active' : 'standby',
       value: gpsJammed ? '98%' : 'Standby',
       detail: 'Confidence'
+    },
+    { 
+      icon: Brain, 
+      label: 'ML/AI Navigation', 
+      status: gpsJammed ? 'active' : 'standby',
+      value: gpsJammed ? 'Active' : 'Standby',
+      detail: gpsJammed ? 'Object Detection' : 'GPS Mode'
     },
     { 
       icon: Wind, 

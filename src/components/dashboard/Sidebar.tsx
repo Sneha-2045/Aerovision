@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { 
   Plane, 
   Map, 
@@ -8,26 +9,30 @@ import {
   Radio, 
   History,
   Compass,
-  Zap
+  Zap,
+  Gauge,
+  Navigation,
+  TrendingUp,
+  Image as ImageIcon
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-interface SidebarProps {
-  activeTab: string;
-  onTabChange: (tab: string) => void;
-}
-
 const navItems = [
-  { id: 'overview', icon: Compass, label: 'Overview' },
-  { id: 'map', icon: Map, label: 'Mission Map' },
-  { id: 'fleet', icon: Plane, label: 'Fleet' },
-  { id: 'telemetry', icon: BarChart3, label: 'Telemetry' },
-  { id: 'alerts', icon: AlertTriangle, label: 'Alerts' },
-  { id: 'comms', icon: Radio, label: 'Comms' },
-  { id: 'logs', icon: History, label: 'Flight Logs' },
+  { id: 'overview', path: '/', icon: Compass, label: 'Overview' },
+  { id: 'sensors', path: '/sensors', icon: Gauge, label: 'Sensors' },
+  { id: 'map', path: '/map', icon: Map, label: 'Fleet Map' },
+  { id: 'images', path: '/images', icon: ImageIcon, label: 'Images' },
+  { id: 'gps-failure', path: '/gps-failure', icon: Navigation, label: 'GPS Failure' },
+  { id: 'analytics', path: '/analytics', icon: TrendingUp, label: 'Analytics' },
+  { id: 'telemetry', path: '/telemetry', icon: BarChart3, label: 'Telemetry' },
+  { id: 'alerts', path: '/alerts', icon: AlertTriangle, label: 'Alerts' },
+  { id: 'logs', path: '/flight-logs', icon: History, label: 'Flight Logs' },
 ];
 
-export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
+export function Sidebar() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
   return (
     <motion.aside 
       initial={{ x: -20, opacity: 0 }}
@@ -37,19 +42,21 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
     >
       {/* Logo */}
       <div className="mb-6 p-2">
-        <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center glow-border">
+        <button onClick={() => navigate('/')}>
+          <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center glow-border hover:scale-110 transition-transform cursor-pointer">
           <Zap className="w-5 h-5 lg:w-6 lg:h-6 text-primary" />
         </div>
+        </button>
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 flex flex-col gap-1 w-full px-2">
         {navItems.map((item) => {
-          const isActive = activeTab === item.id;
+          const isActive = location.pathname === item.path;
           return (
             <button
               key={item.id}
-              onClick={() => onTabChange(item.id)}
+              onClick={() => navigate(item.path)}
               className={cn(
                 "relative w-full aspect-square rounded-xl flex items-center justify-center transition-all duration-300 group",
                 isActive 

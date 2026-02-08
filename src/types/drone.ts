@@ -8,7 +8,7 @@ export interface DroneData {
   name: string;
   status: 'ACTIVE' | 'IDLE' | 'RETURNING' | 'EMERGENCY';
   gpsStatus: 'CONNECTED' | 'JAMMED' | 'DEGRADED';
-  navigationMode: 'GPS' | 'VISION' | 'INERTIAL';
+  navigationMode: 'GPS' | 'VISION' | 'INERTIAL' | 'ML_PREDICTED';
   battery: number;
   altitude: number;
   speed: number;
@@ -20,6 +20,8 @@ export interface DroneData {
   flightTime: number;
   waypoints: DronePosition[];
   flightPath: DronePosition[];
+  returnToHomePath?: DronePosition[];
+  mlPredictedPath?: DronePosition[];
 }
 
 export interface TelemetryData {

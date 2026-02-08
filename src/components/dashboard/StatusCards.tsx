@@ -44,8 +44,8 @@ export function StatusCards({ drone }: StatusCardsProps) {
     {
       icon: Navigation,
       label: 'Nav Mode',
-      value: drone.navigationMode,
-      status: drone.navigationMode === 'GPS' ? 'normal' : 'warning',
+      value: drone.navigationMode === 'ML_PREDICTED' ? 'ML/AI' : drone.navigationMode,
+      status: drone.navigationMode === 'GPS' ? 'normal' : drone.navigationMode === 'ML_PREDICTED' ? 'warning' : 'warning',
     },
     {
       icon: Gauge,
